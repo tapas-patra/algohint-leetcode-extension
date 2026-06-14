@@ -21,15 +21,15 @@ leetcode-helper/
 
 ---
 
-## How to Load the Extension into Chrome for Testing
+## How to Install the Extension (Developer Mode)
 
-1. Open **Google Chrome**.
-2. In the URL bar, go to: **`chrome://extensions/`**
-3. In the top-right corner of the Extensions page, turn on the **Developer mode** toggle.
-4. In the top-left corner, click the **Load unpacked** button.
-5. In the file explorer, navigate to and select the directory:
-   `/Users/tapaskumarpatra/TKP-Other-personal/leetcode-helper`
-6. Click **Select** / **Open**. The "LeetCode Tutor" extension card will now appear on your extensions page!
+1. **Download the code:** Click the green **"Code"** button at the top of this repository and select **"Download ZIP"**. Extract the ZIP file to a folder on your computer. (Alternatively, `git clone` the repo).
+2. Open **Google Chrome**.
+3. In the URL bar, go to: **`chrome://extensions/`**
+4. In the top-right corner of the Extensions page, turn on the **Developer mode** toggle.
+5. In the top-left corner, click the **Load unpacked** button.
+6. In the file explorer, navigate to and select the extracted `leetcode-helper` folder.
+7. Click **Select** / **Open**. The "LeetCode Tutor" extension card will now appear on your extensions page!
 
 ---
 
