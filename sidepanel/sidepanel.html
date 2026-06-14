@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="spark-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffa116" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+        <h1>LeetCode Tutor</h1>
+      </div>
+      <button id="settings-toggle-btn" class="icon-btn" title="Configure LLM API Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Settings Overlay Pane -->
+    <div id="settings-panel" class="settings-panel hidden">
+      <div class="panel-header">
+        <h2>Configuration</h2>
+        <button id="settings-close-btn" class="close-btn">&times;</button>
+      </div>
+      <form id="settings-form" class="settings-form">
+        <div class="form-group">
+          <label for="provider-select">API Provider</label>
+          <select id="provider-select">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI (GPT)</option>
+            <option value="anthropic">Anthropic Claude</option>
+            <option value="mistral">Mistral AI</option>
+            <option value="nvidia">Nvidia NIM</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="model-input">Model Name</label>
+          <input type="text" id="model-input" placeholder="gemini-2.5-flash">
+          <small class="help-text">E.g., gemini-2.5-flash, gpt-4o-mini, claude-3-5-sonnet-20241022, mistral-large-latest, meta/llama-3.1-70b-instruct</small>
+        </div>
+
+        <div class="form-group">
+          <label for="apikey-input">API Key</label>
+          <input type="password" id="apikey-input" placeholder="Enter your API key">
+        </div>
+
+        <button type="submit" class="primary-btn">Save Configurations</button>
+        <p id="settings-status" class="status-msg"></p>
+      </form>
+    </div>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Problem Details Section -->
+      <section class="problem-section">
+        <div class="card problem-card">
+          <div class="problem-status">
+            <span class="status-indicator" id="status-dot"></span>
+            <span id="problem-status-text">Detecting active LeetCode problem...</span>
+          </div>
+          <h2 id="problem-title" class="problem-title">No Problem Loaded</h2>
+          <button id="get-guidance-btn" class="action-btn hidden">Get Guidance</button>
+        </div>
+      </section>
+
+      <!-- Tutor Guidance Output Section -->
+      <section class="guidance-section">
+        <!-- Initial / Empty State -->
+        <div id="empty-state" class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 8V4H8"/>
+            <rect width="16" height="12" x="4" y="8" rx="2"/>
+            <path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
+          </svg>
+          <p>Navigate to a LeetCode problem description page, and click the <strong>"Guide Me (Tutor)"</strong> button on the page or <strong>"Get Guidance"</strong> above to begin.</p>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Consulting tutor...</p>
+          <span class="loading-subtext">Structuring conceptual breakdown...</span>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="error-state hidden">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <p id="error-message">Something went wrong.</p>
+          <button id="retry-btn" class="secondary-btn">Retry Request</button>
+        </div>
+
+        <!-- Output Container -->
+        <div id="guidance-output" class="guidance-output hidden">
+          <div class="card tutor-card">
+            <div class="card-header">
+              <span class="badge">TUTOR INSIGHTS</span>
+            </div>
+            <div id="guidance-content" class="guidance-content">
+              <!-- Rendered Markdown goes here -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Rules -->
+    <footer class="app-footer">
+      <p>💡 <strong>Tutor Policy:</strong> Code snippets are strictly omitted to encourage self-solving.</p>
+    </footer>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
