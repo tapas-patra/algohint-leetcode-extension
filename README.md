@@ -33,6 +33,10 @@ leetcode-helper/
 
 ---
 
+## See it in Action
+![LeetCode Tutor Side Panel Demo](assets/demo.png)
+
+---
 ## Configuration & Usage Guide
 
 ### 1. Configure Your API Key
